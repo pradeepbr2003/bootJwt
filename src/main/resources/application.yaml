@@ -1,28 +1,36 @@
-spring:
-  application:
-    name: bootJwt
-  datasource:
-    url: jdbc:h2:mem:bootjwtdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
-    driver-class-name: org.h2.Driver
-    username: sa
-    # Defaults to empty string when DB_PASSWORD env-var is not set (H2 in-memory has no password)
-    password: ${DB_PASSWORD:}
-  h2:
-    console:
-      enabled: true
-      path: /h2-console
-  jpa:
-    database-platform: org.hibernate.dialect.H2Dialect
-    hibernate:
-      ddl-auto: create-drop
-    show-sql: true
-
-app:
-  jwt:
-    # Override JWT_TOKEN env-var in production with a strong secret (256-bit Base64-encoded key)
-    # Default below is for local development only - NEVER use in production
-    secret: ${JWT_TOKEN:Zm9yLWRldmVsb3Atb25seS1kZWZhdWx0LWp3dC1zZWNyZXQtc2hvdWxkLWJlLXNldC1pbi1wcm9kdWN0aW9u}
-    expiration-ms: 86400000
-
-# H2 Console  ?  http://localhost:8080/h2-console
-# REST login  ?  POST http://localhost:8080/api/auth/login
+#spring:
+#  application:
+#    name: bootJwt
+#  datasource:
+#    url: jdbc:h2:mem:bootjwtdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+#    driver-class-name: org.h2.Driver
+#    username: sa
+#    # Defaults to empty string when DB_PASSWORD env-var is not set (H2 in-memory has no password)
+#    password: ${DB_PASSWORD:}
+#  h2:
+#    console:
+#      enabled: true
+#      path: /h2-console
+#  jpa:
+#    database-platform: org.hibernate.dialect.H2Dialect
+#    hibernate:
+#      ddl-auto: create-drop
+#    show-sql: true
+#
+#app:
+#  jwt:
+#    # Override JWT_TOKEN env-var in production with a strong secret (256-bit Base64-encoded key)
+#    # Default below is for local development only - NEVER use in production
+#    secret: ${JWT_TOKEN:Zm9yLWRldmVsb3Atb25seS1kZWZhdWx0LWp3dC1zZWNyZXQtc2hvdWxkLWJlLXNldC1pbi1wcm9kdWN0aW9u}
+#    expiration-ms: 86400000
+#
+## H2 Console  ?  http://localhost:8080/h2-console
+## REST login  ?  POST http://localhost:8080/api/auth/login
+#  server:
+#    port: 8443
+#    ssl:
+#      enabled: true
+#      key-store: classpath:keystore.p12
+#      key-store-password: bootJwt
+#      key-store-type: PKCS12
+#      key-alias: bootJwt
